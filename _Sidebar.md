@@ -35,6 +35,9 @@
 1 upload\. [Upload to Bristol SFTP](Upload-to-Bristol-SFTP)
 <br>
 
+### Additional analyses following QC stage 01
+- [Second-round global PCA projection](Second-round-global-PCA-projection)
+
 ### The pipeline modules (under development)
 2a\.  [Relatedness assessment/removal](Relatedness-assessment-\/removal)
 <br> 
