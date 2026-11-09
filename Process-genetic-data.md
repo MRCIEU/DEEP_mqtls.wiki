@@ -62,8 +62,6 @@ If you think the outlier threshold should be adjusted, you can change the sd thr
 - Please make sure that there is no `data.smiss.gz` file in your results folder.
 
 
-#### Second-round global PCA projection
-
-#### Second-round global PCA projection
+## Second-round global PCA projection
 
 After cohorts submit their first-round QC results (see [Upload to Bristol SFTP](Upload-to-Bristol-SFTP)), the DEEP coordinating team rebuilds the reference PCA using SNPs shared across cohorts and the reference. When requested by the coordinating team, cohorts should follow the [Second-round global PCA projection](Second-round-global-PCA-projection) instructions using their cleaned genotype data from this step.
