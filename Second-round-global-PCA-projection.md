@@ -4,7 +4,9 @@
 
 **Scripts status:** Run when requested by the DEEP coordinating team.
 
-**Prerequisite scripts:** _01a_ and _01b_. For cohorts participating in the second round following QC stage 01 submission, the original `01 upload` should already be completed.
+**Prerequisites:**
+- **`post01b` mode:** Completed Module _01_, with cleaned GRCh38 genotype files available.
+- **`genetic_only` mode:** Prior pipeline completion is not required. Imputed genotype data in PLINK BED/BIM/FAM format, an imputation quality-score file, and a sample list are required. This mode prepares data specifically for global PCA projection and does not replace the standard pipeline QC.
 
 **Script:** `01b_PCAplot.sh` on the `global_pca_v2` branch.
 
