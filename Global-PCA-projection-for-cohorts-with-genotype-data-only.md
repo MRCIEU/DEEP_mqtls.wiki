@@ -10,7 +10,7 @@
 
 **Data upload method:** Upload to the Bristol SFTP server, as for the [Second-round global PCA projection](Second-round-global-PCA-projection).
 
-**Issue report to:** Haotian Tang <haotian.tang@bristol.ac.uk> and Prachand Issarapu <prachand.issarapu@lshtm.ac.uk>
+**Issue report to:** Prachand Issarapu <prachand.issarapu@lshtm.ac.uk> and Haotian Tang <haotian.tang@bristol.ac.uk>
 
 # Global PCA projection for cohorts with genotype data only
 
