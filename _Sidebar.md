@@ -37,6 +37,7 @@
 
 ### Additional analyses following QC stage 01
 - [Second-round global PCA projection](Second-round-global-PCA-projection)
+- [Global PCA projection for cohorts with genotype data only](Global-PCA-projection-for-cohorts-with-genotype-data-only)
 
 ### The pipeline modules (under development)
 2a\.  [Relatedness assessment/removal](Relatedness-assessment-\/removal)
