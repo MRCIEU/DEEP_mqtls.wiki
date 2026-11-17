@@ -132,7 +132,33 @@ SNPs with a value below 0.8 in the third column are removed.
 
 ## 2.3 Sample list
 
-Two columns without a header: FID and IID of the participants to include, exactly as in the `fam` file. Include the participants selected for DNA methylation profiling in DEEP, unless the coordinating team has agreed a different set with you.
+A plain text file with two columns and no header: the family ID (FID) and individual ID (IID) of each participant to include, exactly as they appear in the first two columns of the `fam` file. The columns can be separated by a space or a tab. Include the participants selected for DNA methylation profiling in DEEP, unless the coordinating team has agreed a different set with you.
+
+For example, if `data.fam` starts like this:
+
+```text
+ABC0001 ABC0001 0 0 2 -9
+ABC0002 ABC0002 0 0 1 -9
+ABC0003 ABC0003 0 0 2 -9
+ABC0004 ABC0004 0 0 1 -9
+```
+
+and participants ABC0001, ABC0003 and ABC0004 are to be included, `pca_samples.txt` is:
+
+```text
+ABC0001 ABC0001
+ABC0003 ABC0003
+ABC0004 ABC0004
+```
+
+To create it from the `fam` file and a list of the IIDs to include (one per line, here `ids_to_include.txt`):
+
+```bash
+awk 'NR==FNR {keep[$1]; next} ($2 in keep) {print $1, $2}' ids_to_include.txt input_data/data.fam > input_data/pca_samples.txt
+```
+
+> [!NOTE]
+> A list saved from Excel or another Windows program has Windows line endings, and then no sample matches the `fam` file. Remove them before creating or using the list with `sed -i 's/\r$//' ids_to_include.txt input_data/pca_samples.txt`.
 
 To check how many of the listed samples are in the genotype data:
 
