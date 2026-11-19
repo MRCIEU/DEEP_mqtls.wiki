@@ -73,6 +73,7 @@ The following settings may be added to the config. These are also the defaults w
 ```bash
 pca_mode="post01b"
 pca_share_level="individual"
+pca_min_coverage="0.85"
 ```
 
 ## Sharing options
@@ -132,9 +133,9 @@ These describe different aspects of the data:
 - **SNP coverage:** The proportion of reference SNPs matched and retained for projection.
 - **Genotype call rate:** For each retained SNP, the proportion of cohort samples with a non-missing genotype. The report includes the mean, minimum, and number of SNPs with call rate below 95%.
 
-The script stops if SNP coverage is below 95% and issues a warning if coverage is below 100%. Missing SNPs and missing genotype calls contribute zero after reference-based centring.
+The script stops if SNP coverage is below 85% and issues a warning if coverage is below 100%. Missing genotype calls contribute zero after reference-based centring. Reference SNPs absent from the cohort would pull the projected scores towards the centre of the plot, so the scores are corrected for them by least squares on the SNPs present. With full coverage this has no effect. The correction factors are reported in the summary file (`lsq_factor_PC1` to `lsq_factor_PC10`).
 
-If coverage is below 95%, please contact the coordinating team before proceeding.
+Coverage below 85% usually means a different genome build, SNP IDs not in `chr:pos_A1_A2` format, or strict imputation quality or minor allele frequency filters applied before the pipeline. If this happens, please contact the coordinating team before proceeding. The threshold can be changed with `pca_min_coverage` in the config, but only after discussing it with the coordinating team.
 
 ## PCA plots
 
